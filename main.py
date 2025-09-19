@@ -68,7 +68,7 @@ def download(username: str, limit: int, force: bool):
 @cli.command()
 @click.argument('username')
 @click.option('--depth', '-d', default=15, help='Stockfish analysis depth (default: 15)')
-@click.option('--games', '-g', help='Number of games to analyze (default: all unanalyzed)')
+@click.option('--games', '-g', type=int, help='Number of games to analyze (default: all unanalyzed)')
 def analyze(username: str, depth: int, games: int):
     """Analyze downloaded games with Stockfish."""
     click.echo(f"Analyzing games for {username}...")
